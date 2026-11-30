@@ -476,6 +476,14 @@ BANNER_RULES = [
         "excludes": [],
         "pc_banners": '<img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0332449028.jpg" border="0">',
         "sp_banners": '<img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0332449028.jpg" width="100%">'
+    },
+    {
+        "name": "CAPSOL ベルト",
+        "must_keywords": ["CAPSOL"],
+        "or_keywords": ["ベルト"],
+        "excludes": [],
+        "pc_banners": '<img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0346418279.jpg" border="0"><br><img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0346418276.jpg" border="0">',
+        "sp_banners": '<img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0346418279.jpg" width="100%"><br><img src="https://image.rakuten.co.jp/s-o-l/cabinet/2013rakuten/imgrc0346418276.jpg" width="100%">'
     }
 ]
 
