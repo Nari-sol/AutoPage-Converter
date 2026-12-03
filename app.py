@@ -2036,15 +2036,18 @@ if uploaded_file is not None:
             additional_clean_supplies = additional_clean.str.replace(logo_pattern, '', regex=True)
 
             # Yahoo側の古いクリックポスト・ネコポス発送案内の完全除去（* は使用しない）
+            # 次のセクション見出し（<B>●... または ●...）の直前で確実に停止し、開始タグ <B> を巻き込まないようにする
+            section_body_lazy = r'(?:(?!<b[^>]{0,99}>\s{0,9}●|●).){0,3000}?'
+            section_body_greedy = r'(?:(?!<b[^>]{0,99}>\s{0,9}●|●).){0,3000}'
             shipping_block_pattern = (
                 r'(?is)(?:<b[^>]{0,99}>)?●発送方法(?:について)?(?:</b[^>]{0,99}>)?'
                 r'(?:<br\s{0,9}/?>|\s){0,99}(?:</b[^>]{0,99}>)?'
-                r'[^●]{0,2000}?(?:クリックポスト|ネコポス)[^●]{0,2000}'
+                + section_body_lazy + r'(?:クリックポスト|ネコポス)' + section_body_greedy
             )
             warranty_block_pattern = (
                 r'(?is)(?:<b[^>]{0,99}>)?●保証(?:期間|について)(?:</b[^>]{0,99}>)?'
                 r'(?:<br\s{0,9}/?>|\s){0,99}(?:</b[^>]{0,99}>)?'
-                r'[^●]{0,2000}?(?:商品到着後|保証内容|初期不良)[^●]{0,2000}'
+                + section_body_lazy + r'(?:商品到着後|保証内容|初期不良)' + section_body_greedy
             )
             additional_clean = additional_clean.str.replace(shipping_block_pattern, '', regex=True)
             additional_clean_supplies = additional_clean_supplies.str.replace(shipping_block_pattern, '', regex=True)
