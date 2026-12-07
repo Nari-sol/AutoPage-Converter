@@ -2261,6 +2261,17 @@ if uploaded_file is not None:
             # supplies02かつnotes2.jpgの複合判定（直前で画像パス12が書き換わるため、書き換え前の判定 is_notes2 を使用）
             is_supplies02_notes2 = repeated_is_supplies02 & is_notes2 & mask
             df_normal['商品画像パス12'] = np.where(is_supplies02_notes2, '/2013rakuten/notes.jpg', df_normal['商品画像パス12'])
+
+            # 商品画像名（ALT）系の列から「送料240円」および直後のスペースを削除（* は使用しない）
+            for i in range(1, 14):
+                alt_col = f'商品画像名（ALT）{i}'
+                if alt_col in df_normal.columns:
+                    df_normal[alt_col] = (
+                        df_normal[alt_col]
+                        .fillna('')
+                        .astype(str)
+                        .str.replace(r'送料240円[ 　]{0,99}', '', regex=True)
+                    )
             
             df_normal['目玉商品'] = expand_and_mask(df['medama_item'])
             
@@ -2298,7 +2309,7 @@ if uploaded_file is not None:
                 sku_mask,
                 np.select(
                     [repeated_is_supplies02, repeated_is_clickpost],
-                    ['大型商品配送', 'クリックポスト'],
+                    ['大型商品配送', 'ネコポス'],
                     default='通常配送'
                 ),
                 ''
