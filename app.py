@@ -2061,8 +2061,9 @@ if uploaded_file is not None:
             is_postage_6 = df['postage-set'].astype(str).str.strip().isin(['6', '6.0'])
             is_clickpost_global = is_parts03 | is_supplies03 | is_postage_6
             
-            # parts03品の商品名から特定の文字列を削除（一括処理）
+            # parts03品の商品名および全商品の商品名から特定の文字列を削除（一括処理）
             df['name'] = np.where(is_parts03, df['name'].str.replace('送料185円 ', '', regex=False), df['name'])
+            df['name'] = df['name'].fillna('').astype(str).str.replace(r'送料240円[ 　]{0,99}', '', regex=True)
             df['name'] = np.where(is_clickpost_global, df['name'].str.replace('18時まで即日発送', '18時まで即日発送 ポスト投函', regex=False), df['name'])
 
             def extract_body(series, hdr, ftr, extra_hdr=None):
