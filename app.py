@@ -2243,16 +2243,6 @@ if uploaded_file is not None:
             # notes2.jpgの判定（他条件用）
             is_notes2 = df_normal['商品画像パス12'] == '/2013rakuten/notes2.jpg'
 
-            # クリックポスト専用画像（11番・12番）の無条件セット（要件4）
-            is_clickpost_target = repeated_is_clickpost & mask
-            df_normal['商品画像パス11'] = np.where(is_clickpost_target, '/2013rakuten/notesp2.jpg', df_normal['商品画像パス11'])
-            df_normal['商品画像タイプ11'] = np.where(is_clickpost_target, 'cabinet', df_normal['商品画像タイプ11'])
-            df_normal['商品画像名（ALT）11'] = np.where(is_clickpost_target, alt_val, df_normal['商品画像名（ALT）11'])
-            
-            df_normal['商品画像パス12'] = np.where(is_clickpost_target, '/2013rakuten/imgrc0231783254.jpg', df_normal['商品画像パス12'])
-            df_normal['商品画像タイプ12'] = np.where(is_clickpost_target, 'cabinet', df_normal['商品画像タイプ12'])
-            df_normal['商品画像名（ALT）12'] = np.where(is_clickpost_target, alt_val, df_normal['商品画像名（ALT）12'])
-
             # parts010専用画像（12番）の無条件セット
             is_parts010_target = repeated_is_parts010 & mask
             df_normal['商品画像パス12'] = np.where(is_parts010_target, '/2013rakuten/notes4.jpg', df_normal['商品画像パス12'])
